@@ -40,10 +40,10 @@ const leaders = [
     copy: 'Heads state medical board credentialing, clinician verification, and the legal bounds of telemedicine workflow — so every practitioner on the network is accountable and every consult stays within professional rules.',
   },
   {
-    name: 'Jubril Mahmood',
-    role: 'Head of Social Media & Physical Marketing',
-    org: 'Marketing operations',
-    copy: 'Directs regional outreach that brings telemedicine closer to urban and rural enterprise cells — so MobileDoc is not only an app, but a presence people can actually find.',
+    name: 'Mukadaz Taofeeq',
+    role: 'Software Engineer',
+    org: 'Engineering',
+    copy: 'Builds and maintains the MobileDoc platform, developing digital tools that connect patients with healthcare professionals and support care delivery.',
   },
 ];
 

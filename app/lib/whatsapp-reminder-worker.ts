@@ -16,7 +16,10 @@ export async function runMedicationReminders() {
       const {error}=await db.rpc('whatsapp_finish_reminder',{reminder_id:job.id,job_lease:job.lease,outcome,upcoming:next});
       if(error) throw new Error('REMINDER_FINISH_FAILED');
     };
-    if(Date.parse(job.ends_at)<=now.getTime()||now.getTime()-Date.parse(job.next_due)>10*60000) {
+    // A newly overdue job is skipped rather than sending a stale dose reminder.
+    // Once a job has already attempted delivery, however, allow its remaining
+    // retry attempts to run even if their scheduled retry crosses ten minutes.
+    if(Date.parse(job.ends_at)<=now.getTime() || (job.attempts <= 1 && now.getTime()-Date.parse(job.next_due)>10*60000)) {
       await finish('skipped'); summary.skipped++; return;
     }
     // Recheck revocation/cancellation after claiming and before contacting Meta.

@@ -45,3 +45,6 @@ out/
 # Misc
 .vercel
 *.pem
+
+# Local source copy of the Android app. The deployable download is public/downloads/mobiledoc.apk.
+mobilefile/
