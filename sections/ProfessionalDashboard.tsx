@@ -195,19 +195,20 @@ const ProfessionalDashboard: React.FC<{ user: any; appointments: Appointment[]; 
   const todaysAppointments = realAppts.filter(a => a.date === today && (a.status === 'Upcoming' || a.status === 'Pending'));
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200 pb-6 sm:pb-8">
+    <div className="mx-auto max-w-7xl space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8 animate-fade-in">
+      <div className="flex flex-col justify-between gap-6 border-b border-[#e8e5dc] pb-6 sm:pb-8 md:flex-row md:items-end">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight text-center md:text-left">Professional Dashboard</h1>
-            <p className="text-slate-500 font-medium mt-1 text-sm sm:text-base text-center md:text-left truncate">Welcome back, {user.name}.</p>
+            <p className="mb-2 text-[11px] font-bold uppercase tracking-[.19em] text-[#52715d]">Your practice</p>
+            <h1 className="text-center font-serif text-3xl tracking-[-.045em] text-[#1c2b23] sm:text-4xl md:text-left">Professional Dashboard</h1>
+            <p className="mt-2 truncate text-center text-sm font-medium text-[#69736b] sm:text-base md:text-left">Welcome back, {user.name}.</p>
             {user.hospitalName && (
-              <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-800">
+              <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#d6e5d7] bg-[#f1f7ef] px-3 py-1 text-sm font-semibold text-[#26704b]">
                 <HospitalIcon className="h-4 w-4" />
                 {user.hospitalName}
               </p>
             )}
           </div>
-          <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl overflow-x-auto scrollbar-hide no-scrollbar">
+          <div className="flex items-center gap-1.5 overflow-x-auto rounded-full border border-[#e5e3db] bg-[#f2f0e9] p-1 scrollbar-hide no-scrollbar">
               {[
                 { id: 'overview', label: 'Overview' },
                 { id: 'appointments', label: 'Appointments' },
@@ -217,10 +218,10 @@ const ProfessionalDashboard: React.FC<{ user: any; appointments: Appointment[]; 
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                     activeTab === tab.id 
-                      ? 'bg-white text-teal-600 shadow-sm' 
-                      : 'text-slate-500 hover:text-slate-700'
+                      ? 'bg-[#1d503b] text-white shadow-sm' 
+                      : 'text-[#616960] hover:text-[#1d503b]'
                   }`}
                 >
                   {tab.label}
@@ -232,43 +233,43 @@ const ProfessionalDashboard: React.FC<{ user: any; appointments: Appointment[]; 
       {activeTab === 'overview' && (
         <div className="space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center sm:items-start text-center sm:text-left">
-                <p className="text-slate-500 text-[10px] sm:text-sm font-bold uppercase tracking-wider">Total</p>
-                <h3 className="text-xl sm:text-3xl font-black text-slate-800">{stats.total}</h3>
+            <div className="flex flex-col items-center border border-[#e5e3db] bg-white p-4 text-center shadow-[0_3px_14px_rgba(29,56,45,0.035)] sm:items-start sm:p-6 sm:text-left">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#69736b] sm:text-sm">Total</p>
+                <h3 className="text-xl font-bold text-[#25342b] sm:text-3xl">{stats.total}</h3>
             </div>
-            <div className="bg-amber-50 p-4 sm:p-6 rounded-xl border border-amber-100 flex flex-col items-center sm:items-start text-center sm:text-left">
-                <p className="text-amber-600 text-[10px] sm:text-sm font-bold uppercase tracking-wider">Pending</p>
-                <h3 className="text-xl sm:text-3xl font-black text-amber-700">{stats.pending}</h3>
+            <div className="flex flex-col items-center border border-[#eadfca] bg-[#fbf6ea] p-4 text-center sm:items-start sm:p-6 sm:text-left">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#98733c] sm:text-sm">Pending</p>
+                <h3 className="text-xl font-bold text-[#795e32] sm:text-3xl">{stats.pending}</h3>
             </div>
-            <div className="bg-sky-50 p-4 sm:p-6 rounded-xl border border-sky-100 flex flex-col items-center sm:items-start text-center sm:text-left">
-                <p className="text-sky-600 text-[10px] sm:text-sm font-bold uppercase tracking-wider">Upcoming</p>
-                <h3 className="text-xl sm:text-3xl font-black text-sky-700">{stats.upcoming}</h3>
+            <div className="flex flex-col items-center border border-[#dce5e0] bg-[#f1f6f3] p-4 text-center sm:items-start sm:p-6 sm:text-left">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#52715d] sm:text-sm">Upcoming</p>
+                <h3 className="text-xl font-bold text-[#315843] sm:text-3xl">{stats.upcoming}</h3>
             </div>
-            <div className="bg-emerald-50 p-4 sm:p-6 rounded-xl border border-emerald-100 flex flex-col items-center sm:items-start text-center sm:text-left">
-                <p className="text-emerald-600 text-[10px] sm:text-sm font-bold uppercase tracking-wider">Share</p>
-                <h3 className="text-xl sm:text-3xl font-black text-emerald-700">{(dynamicRates?.doctor_share * 100).toFixed(0)}%</h3>
+            <div className="flex flex-col items-center border border-[#d6e5d7] bg-[#f1f7ef] p-4 text-center sm:items-start sm:p-6 sm:text-left">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#52715d] sm:text-sm">Share</p>
+                <h3 className="text-xl font-bold text-[#26704b] sm:text-3xl">{(dynamicRates?.doctor_share * 100).toFixed(0)}%</h3>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <div className="lg:col-span-2 space-y-8">
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-white">
-                        <h3 className="text-lg font-bold text-slate-800">Today's Schedule</h3>
-                        <button onClick={() => setActiveTab('appointments')} className="text-teal-600 text-xs font-bold uppercase tracking-wider hover:underline">View All</button>
+                <div className="overflow-hidden border border-[#e5e3db] bg-white shadow-[0_3px_14px_rgba(29,56,45,0.035)]">
+                    <div className="flex items-center justify-between border-b border-[#efede6] bg-white p-5 sm:p-6">
+                        <h3 className="font-serif text-xl tracking-[-.025em] text-[#25342b]">Today's Schedule</h3>
+                        <button onClick={() => setActiveTab('appointments')} className="text-xs font-semibold text-[#26704b] hover:underline">View All</button>
                     </div>
                     <div className="divide-y divide-slate-50">
                         {todaysAppointments.slice(0, 5).map(appt => (
-                            <div key={appt.id} className="p-6 hover:bg-slate-50/50 transition-colors flex items-center justify-between">
+                            <div key={appt.id} className="flex items-center justify-between p-5 transition-colors hover:bg-[#faf9f6] sm:p-6">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center font-bold">{appt.patient?.full_name?.charAt(0)}</div>
+                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#e9eee5] font-bold text-[#26704b]">{appt.patient?.full_name?.charAt(0)}</div>
                                     <div>
-                                        <p className="font-bold text-slate-800">{appt.patient?.full_name}</p>
-                                        <p className="text-xs text-slate-500">{appt.time} • {appt.type}</p>
+                                        <p className="font-semibold text-[#25342b]">{appt.patient?.full_name}</p>
+                                        <p className="text-xs text-[#69736b]">{appt.time} • {appt.type}</p>
                                     </div>
                                 </div>
                                 <span className={`px-3 py-1 text-[10px] font-bold uppercase rounded-full ${
-                                    appt.status === 'Pending' ? 'bg-amber-50 text-amber-700' : 'bg-teal-50 text-teal-700'
+                                    appt.status === 'Pending' ? 'bg-[#fbf6ea] text-[#795e32]' : 'bg-[#f1f7ef] text-[#26704b]'
                                 }`}>
                                     {appt.status}
                                 </span>
@@ -283,14 +284,14 @@ const ProfessionalDashboard: React.FC<{ user: any; appointments: Appointment[]; 
 </div>
 
 <div className="space-y-6">
-                <div className="bg-slate-900 rounded-2xl p-6 text-white shadow-xl shadow-slate-200 relative overflow-hidden">
+                <div className="relative overflow-hidden bg-[#1d382d] p-6 text-white shadow-lg shadow-[#1d382d]/10">
                     <div className="relative z-10">
-                        <p className="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">Financial Overview</p>
+                        <p className="mb-4 text-xs font-bold uppercase tracking-[0.19em] text-white/60">Financial Overview</p>
                         <h4 className="text-3xl font-black mb-1">₦{payments.reduce((acc, curr) => acc + Number(curr.amount), 0).toLocaleString()}</h4>
-                        <p className="text-slate-400 text-xs font-medium mb-6">Total Gross Consultations</p>
-                        <button onClick={() => setActiveTab('financials')} className="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-bold uppercase tracking-widest transition-all">Wallet Details</button>
+                        <p className="mb-6 text-xs font-medium text-white/65">Total Gross Consultations</p>
+                        <button onClick={() => setActiveTab('financials')} className="w-full rounded-full bg-white/10 py-3 text-xs font-semibold text-white transition-all hover:bg-white/20">Wallet Details</button>
                     </div>
-                    <div className="absolute -right-4 -bottom-4 h-24 w-24 bg-teal-500/10 rounded-full blur-3xl"></div>
+                    <div className="absolute -bottom-4 -right-4 h-24 w-24 rounded-full bg-[#c4d69d]/10 blur-3xl"></div>
                 </div>
                 
                 

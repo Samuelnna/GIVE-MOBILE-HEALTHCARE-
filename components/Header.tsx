@@ -106,10 +106,10 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
     return (
       <button
         onClick={() => setActiveSection(name)}
-        className={`px-3 py-1.5 rounded-full whitespace-nowrap text-[11px] xl:text-xs font-black uppercase tracking-wider transition-all duration-300 ${
+        className={`px-3 py-1.5 rounded-full whitespace-nowrap text-[11px] xl:text-xs transition-all duration-300 ${
           isActive
-            ? (isAdmin || isProfessional ? 'bg-white text-teal-900 shadow-md scale-105' : 'bg-slate-900 text-white shadow-sm scale-105')
-            : (isAdmin || isProfessional ? 'text-white/70 hover:text-white hover:bg-white/10' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100/50')
+            ? (isAdmin || isProfessional ? 'bg-white text-[#1d382d] font-black uppercase tracking-wider shadow-md scale-105' : 'bg-[#1d503b] text-white font-bold shadow-sm')
+            : (isAdmin || isProfessional ? 'text-white/70 font-black uppercase tracking-wider hover:text-white hover:bg-white/10' : 'text-[#526257] font-semibold hover:text-[#19372d] hover:bg-[#f2f0e9]')
         }`}
       >
         {label}
@@ -123,18 +123,18 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
     <>
     <header className={`${
       isMenuOpen
-        ? (isAdmin ? 'bg-slate-950' : isProfessional ? 'bg-teal-950' : 'bg-emerald-950')
-        : isAdmin ? 'bg-slate-900' : (isProfessional ? 'bg-teal-900' : 'bg-white/90 backdrop-blur-md')
-    } border-b ${isAdmin || isProfessional || isMenuOpen ? 'border-white/10' : 'border-slate-100'} fixed w-full top-0 z-50`}>
+        ? (isAdmin ? 'bg-[#102b20]' : isProfessional ? 'bg-[#143d2d]' : 'bg-emerald-950')
+        : isAdmin ? 'bg-[#1d382d]' : (isProfessional ? 'bg-[#1d503b]' : 'bg-[#faf9f6]/95 backdrop-blur-md')
+    } border-b ${isAdmin || isProfessional || isMenuOpen ? 'border-white/10' : 'border-[#e8e5dc]'} fixed w-full top-0 z-50`}>
       {isAdmin && (
-        <div className="bg-amber-400 text-slate-900 text-[9px] font-black text-center uppercase tracking-widest py-1">Admin Mode</div>
+        <div className="bg-[#dce9cf] py-1 text-center text-[9px] font-black uppercase tracking-widest text-[#243b2c]">Admin Mode</div>
       )}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className={`flex items-center justify-between ${isAdmin || isProfessional ? 'h-14' : 'h-16'}`}>
           <div className="flex items-center gap-2 flex-shrink-0">
             <button onClick={() => setActiveSection('Dashboard')} className="flex items-center gap-2 group mr-2 xl:mr-6">
-              <img src="/mobiledoclogo.jpeg" alt="MobileDoc Logo" className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl object-contain bg-white" />
-              <span className={`font-black text-base sm:text-lg tracking-tighter ${isAdmin || isProfessional || isMenuOpen ? 'text-white' : 'text-slate-900'}`}>MobileDoc</span>
+              <img src="/mobiledoclogo.jpeg" alt="MobileDoc Logo" className={`h-10 w-10 sm:h-12 sm:w-12 object-contain bg-white ${isAdmin || isProfessional ? 'rounded-xl' : 'rounded-full'}`} />
+              <span className={`font-black text-base sm:text-lg tracking-tighter ${isAdmin || isProfessional || isMenuOpen ? 'text-white' : 'text-[#19372d]'}`}>MobileDoc</span>
             </button>
           </div>
 
@@ -153,7 +153,7 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
                         if (notifications.length > 0) setIsNotificationOpen(!isNotificationOpen);
                         else handleNotificationClick();
                     }} 
-                    className={`p-2 rounded-xl transition-all relative ${isAdmin || isProfessional || isMenuOpen ? 'hover:bg-white/10 text-white' : 'hover:bg-slate-100 text-slate-500'}`}
+                    className={`p-2 rounded-xl transition-all relative ${isAdmin || isProfessional || isMenuOpen ? 'hover:bg-white/10 text-white' : 'hover:bg-[#f2f0e9] text-[#526257]'}`}
                 >
                     <BellIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                     {notifications.length > 0 && <span className="absolute top-2 right-2 h-2 w-2 bg-red-500 rounded-full border-2 border-white animate-bounce"></span>}
@@ -183,7 +183,7 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
             </div>
 
             {user.userType === 'patient' && (
-              <button onClick={onCartClick} className={`relative p-2 rounded-xl transition-all group ${isMenuOpen ? 'hover:bg-white/10 text-white' : 'hover:bg-slate-100 text-slate-500'}`}>
+              <button onClick={onCartClick} className={`relative p-2 rounded-xl transition-all group ${isMenuOpen ? 'hover:bg-white/10 text-white' : 'hover:bg-[#f2f0e9] text-[#526257]'}`}>
                 <ShoppingCartIcon className="h-5 w-5 sm:h-6 sm:w-6" />
                 {totalCartItems > 0 && <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-600 text-[8px] font-black text-white ring-2 ring-white">{totalCartItems}</span>}
               </button>
@@ -194,7 +194,7 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
                   {user.imageUrl ? (
                     <img src={user.imageUrl} className="h-8 w-8 sm:h-9 sm:w-9 rounded-full object-cover border-2 border-emerald-500 shadow-sm" />
                   ) : (
-                    <div className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center transition-all ${isAdmin || isProfessional ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'}`}><UserIcon className="h-5 w-5 sm:h-6 sm:w-6" /></div>
+                    <div className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center transition-all ${isAdmin || isProfessional ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-[#e9eee5] text-[#26704b] hover:bg-[#dfe8dc]'}`}><UserIcon className="h-5 w-5 sm:h-6 sm:w-6" /></div>
                   )}
                 </button>
                 
@@ -220,7 +220,7 @@ const Header: React.FC<HeaderProps> = ({ user, activeSection, setActiveSection, 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`lg:hidden p-2 rounded-xl ${
-                isAdmin || isProfessional || isMenuOpen ? 'text-white bg-white/10' : 'text-slate-900 hover:bg-slate-100'
+                isAdmin || isProfessional || isMenuOpen ? 'text-white bg-white/10' : 'text-[#19372d] hover:bg-[#f2f0e9]'
               }`}
               aria-label="Open menu"
             >

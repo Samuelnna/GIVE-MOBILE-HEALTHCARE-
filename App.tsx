@@ -683,7 +683,7 @@ const App: React.FC<{ onBackToHome?: () => void }> = ({ onBackToHome }) => {
   );
 
   return (
-    <div className="bg-[#FAFBFC] min-h-screen font-sans text-slate-800 overflow-x-clip">
+    <div className="min-h-screen overflow-x-clip bg-[#faf9f6] font-sans text-[#26352c]">
       <script src="https://checkout.flutterwave.com/v3.js" async></script>
       {initialLoading && <LoadingOverlay />}
       <Header user={currentUser} activeSection={activeSection} setActiveSection={setActiveSection} cartItems={cartItems} onCartClick={() => setIsCartOpen(true)} onLogout={handleLogout} />

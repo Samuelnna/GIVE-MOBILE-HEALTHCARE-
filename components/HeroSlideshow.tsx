@@ -46,7 +46,7 @@ const HeroSlideshow: React.FC<{ onAppointmentsClick: () => void }> = ({ onAppoin
   }, []);
 
   return (
-    <div className="relative h-[300px] sm:h-[500px] md:h-[600px] overflow-hidden bg-slate-900">
+    <div className="relative h-[340px] overflow-hidden bg-[#1d382d] sm:h-[500px] md:h-[560px]">
       {slides.map((slide, index) => (
         <div
           key={index}
@@ -55,7 +55,7 @@ const HeroSlideshow: React.FC<{ onAppointmentsClick: () => void }> = ({ onAppoin
           }`}
         >
           {/* Image Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-900/80 via-slate-900/40 to-transparent z-10" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#102b20]/85 via-[#102b20]/55 to-[#102b20]/10" />
           <img
             src={slide.image}
             alt={slide.title}
@@ -68,26 +68,27 @@ const HeroSlideshow: React.FC<{ onAppointmentsClick: () => void }> = ({ onAppoin
               <div className={`max-w-2xl transition-all duration-700 delay-300 transform ${
                 index === currentSlide ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
               }`}>
-                <h1 className="text-3xl sm:text-4xl md:text-6xl font-black text-white mb-4 sm:mb-6 tracking-tight leading-tight">
-                  {slide.title.split(',').map((part, i) => (
+                <h1 className="mb-4 font-serif text-4xl leading-[1.02] tracking-[-.045em] text-white sm:mb-6 sm:text-5xl md:text-6xl">
+                  {slide.title.split(',').map((part, i, parts) => (
                     <span key={i}>
-                        {part}{i === 0 && ','} <br className="hidden md:block" />
+                      {part}{i < parts.length - 1 ? ',' : ''}
+                      {i < parts.length - 1 && <br className="hidden md:block" />}
                     </span>
                   ))}
                 </h1>
-                <p className="text-lg sm:text-xl md:text-2xl text-slate-200 mb-6 sm:mb-8 font-medium leading-relaxed max-w-lg">
+                <p className="mb-6 max-w-lg text-base font-medium leading-relaxed text-white/85 sm:mb-8 sm:text-lg md:text-xl">
                   {slide.subtitle}
                 </p>
                 <div className="flex flex-wrap gap-3 sm:gap-4">
                   <button
                     onClick={onAppointmentsClick}
-                    className="px-6 py-3 sm:px-8 sm:py-4 bg-emerald-500 text-white font-bold rounded-2xl hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-500/25 active:scale-95 text-sm sm:text-base"
+                    className="rounded-full bg-[#c4d69d] px-6 py-3 text-sm font-bold text-[#19372d] shadow-lg shadow-black/10 transition-all hover:bg-[#d4e2b6] active:scale-95 sm:px-8 sm:py-4 sm:text-base"
                   >
                     My Appointments
                   </button>
                   <button
                     onClick={handleServicesScroll}
-                    className="hidden sm:flex px-6 py-3 sm:px-8 sm:py-4 bg-white/10 backdrop-blur-md text-white border border-white/20 font-bold rounded-2xl hover:bg-white/20 transition-all active:scale-95 text-sm sm:text-base"
+                    className="hidden rounded-full border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 active:scale-95 sm:flex sm:px-8 sm:py-4 sm:text-base"
                   >
                     Explore Services
                   </button>
@@ -105,7 +106,7 @@ const HeroSlideshow: React.FC<{ onAppointmentsClick: () => void }> = ({ onAppoin
             key={index}
             onClick={() => setCurrentSlide(index)}
             className={`h-2 transition-all duration-300 rounded-full ${
-              index === currentSlide ? 'w-10 bg-emerald-500' : 'w-2 bg-white/30 hover:bg-white/50'
+              index === currentSlide ? 'w-10 bg-[#c4d69d]' : 'w-2 bg-white/35 hover:bg-white/60'
             }`}
           />
         ))}

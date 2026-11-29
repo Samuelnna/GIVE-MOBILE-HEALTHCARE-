@@ -19,12 +19,12 @@ const Dashboard: React.FC<DashboardProps> = ({ user, setActiveSection, openTriag
 
   return (
     <>
-      <div className="bg-white">
+      <div className="bg-[#faf9f6]">
         <HeroSlideshow onAppointmentsClick={() => setActiveSection('Appointments')} />
         
         {apiStatus && (
             <div className="container mx-auto px-4 mt-6">
-                 <div className="inline-flex items-center gap-2 bg-green-50 border border-green-200 text-green-700 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider animate-fade-in">
+                 <div className="inline-flex items-center gap-2 border border-[#d6e5d7] bg-[#f1f7ef] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#26704b] animate-fade-in">
                     <CheckCircleIcon className="h-4 w-4" />
                     Network Status: {apiStatus}
                 </div>
@@ -32,9 +32,12 @@ const Dashboard: React.FC<DashboardProps> = ({ user, setActiveSection, openTriag
         )}
       </div>
 
-      <div id="services-section" className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 text-center mb-3 sm:mb-4">Our Services</h2>
-        <p className="text-slate-500 text-center mb-8 sm:mb-12 max-w-xl mx-auto font-medium text-sm sm:text-base px-2">Access a comprehensive ecosystem of healthcare services designed for your convenience.</p>
+      <div id="services-section" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mb-8 text-center sm:mb-12">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[.19em] text-[#52715d]">Welcome back, {user.name}</p>
+          <h2 className="font-serif text-3xl tracking-[-.04em] text-[#1c2b23] sm:text-4xl">Your care, in one place</h2>
+          <p className="mx-auto mt-3 max-w-xl px-2 text-sm font-medium leading-relaxed text-[#69736b] sm:text-base">Choose a service and take the next step in your healthcare journey.</p>
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-8">
           {user.userType === 'professional' && onOpenCreatePatient && (
             <div className="col-span-2 md:col-span-1">
@@ -116,14 +119,14 @@ const Dashboard: React.FC<DashboardProps> = ({ user, setActiveSection, openTriag
 
         <a
           href="/about"
-          className="mt-8 sm:mt-12 block bg-emerald-950 text-white rounded-2xl sm:rounded-[2rem] p-6 sm:p-10 hover:bg-emerald-900 transition-colors"
+          className="mt-8 block border border-[#315843] bg-[#1d382d] p-6 text-white transition-colors hover:bg-[#254836] sm:mt-12 sm:p-10"
         >
-          <p className="text-emerald-300 text-xs font-black uppercase tracking-[0.2em] mb-2">Mobile Healthcare International</p>
-          <h3 className="text-2xl sm:text-3xl font-black">About MobileDoc</h3>
-          <p className="mt-3 text-emerald-50/80 font-medium max-w-2xl">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[.19em] text-[#b8cdbb]">Mobile Healthcare International</p>
+          <h3 className="font-serif text-2xl tracking-[-.035em] sm:text-3xl">About MobileDoc</h3>
+          <p className="mt-3 max-w-2xl font-medium leading-relaxed text-white/75">
             Learn who built the platform, how clinicians are verified, and how we bring care to Enugu, Lagos, Abuja, and rural cells.
           </p>
-          <span className="inline-flex items-center gap-2 mt-6 text-sm font-black uppercase tracking-wide text-emerald-200">
+          <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#c5d8bd]">
             Read the story
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
