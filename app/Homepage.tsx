@@ -9,7 +9,6 @@ interface HomepageProps {
 }
 
 const WHATSAPP_URL = 'https://wa.me/2349015581259?text=Hello%20MobileDoc';
-const APP_URL = '/downloads/mobiledoc.apk';
 
 const appFeatures = [
   {
@@ -41,14 +40,6 @@ function ArrowIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
       <path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function DownloadIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className="h-5 w-5">
-      <path d="M10 2.75v9m0 0 3.25-3.25M10 11.75 6.75 8.5M4 14.5v2h12v-2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -131,7 +122,20 @@ export default function Homepage({ onGetStarted }: HomepageProps) {
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-14 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[.94fr_1.06fr] lg:gap-16 lg:pb-24 lg:pt-20">
           <div className="max-w-[570px]">
             <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.19em] text-[#52715d]">
-              <span className="h-px w-8 bg-[#a7b49f]" />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 48 16"
+                fill="none"
+                className="h-4 w-12 text-[#5f806c]"
+              >
+                <path
+                  d="M1 8h10l3-5 5 10 4-7 3 2h21"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
               A more connected kind of care
             </p>
             <h1 className="mt-6 font-serif text-[clamp(3.35rem,7vw,5.75rem)] leading-[.99] tracking-[-.065em] text-[#1c2b23]">
@@ -145,9 +149,6 @@ export default function Homepage({ onGetStarted }: HomepageProps) {
               <button onClick={onGetStarted} className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#1d503b] px-7 text-sm font-bold text-white transition-colors hover:bg-[#143d2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d503b]">
                 Find care <ArrowIcon />
               </button>
-              <a href={APP_URL} download className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full border border-[#d6d9d0] px-6 text-sm font-bold text-[#2c3b31] transition-colors hover:border-[#1d503b] hover:bg-white">
-                <DownloadIcon /> Get the Android app
-              </a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#e6e4dc] pt-5 text-xs font-medium text-[#687168]">
               <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#498561]" /> Online doctor consultations</span>
@@ -301,6 +302,12 @@ export default function Homepage({ onGetStarted }: HomepageProps) {
 
             <div className="mt-10 grid border-t border-white/20 md:grid-cols-2">
               <article className="py-7 md:pr-10 md:py-9">
+                <img
+                  src="/pics/init1.jpg"
+                  alt="Mobile Healthcare Fund initiative"
+                  loading="lazy"
+                  className="mb-6 aspect-[16/10] w-full object-cover"
+                />
                 <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#b8cdbb]">Flagship project 01 · In development</p>
                 <h3 className="mt-5 font-serif text-3xl tracking-[-.03em]">Mobile Healthcare Fund</h3>
                 <p className="mt-3 max-w-lg text-sm leading-6 text-[#d0d9ce]">
@@ -308,6 +315,12 @@ export default function Homepage({ onGetStarted }: HomepageProps) {
                 </p>
               </article>
               <article className="border-t border-white/20 py-7 md:border-l md:border-t-0 md:pl-10 md:py-9">
+                <img
+                  src="/pics/init2.jpg"
+                  alt="Help HEADS chronic-care initiative"
+                  loading="lazy"
+                  className="mb-6 aspect-[16/10] w-full object-cover"
+                />
                 <p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#b8cdbb]">Flagship project 02 · In development</p>
                 <h3 className="mt-5 font-serif text-3xl tracking-[-.03em]">Help HEADS</h3>
                 <p className="mt-3 max-w-lg text-sm leading-6 text-[#d0d9ce]">
@@ -353,9 +366,6 @@ export default function Homepage({ onGetStarted }: HomepageProps) {
               <button onClick={onGetStarted} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1d503b] px-6 text-sm font-bold text-white transition-colors hover:bg-[#143d2d]">
                 Get started <ArrowIcon />
               </button>
-              <a href={APP_URL} download className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#cbd3c8] px-5 text-sm font-bold text-[#2c3b31] transition-colors hover:bg-white">
-                <DownloadIcon /> Download app
-              </a>
             </div>
           </div>
         </section>
