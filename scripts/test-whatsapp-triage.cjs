@@ -81,8 +81,8 @@ function reset() { claim = { state: 'claimed', history: [], consented:true,ai_tu
   assert.equal(generated.length,0);assert.equal(operations[1].changes.wizard,null);
   const saved=operations[1].changes.create_reminder;assert.ok(saved.next_due);assert.equal(reminderContext.exports.decryptReminder(saved.payload).to,message.from);
   assert.equal(operations[1].clear_history,true);
-  reset();await handle({...message,text:'BOOK'});assert.equal(generated.length,0);assert.match(replies[0].reply,/NGN 1,000/);assert.match(replies[0].reply,/care=doctors/);
-  reset();await handle({...message,text:'BOOK',selection:'md_book'});assert.equal(generated.length,0);assert.match(replies[0].reply,/NGN 1,000/);
+  reset();await handle({...message,text:'BOOK'});assert.equal(generated.length,0);assert.match(replies[0].reply,/NGN 5,000/);assert.match(replies[0].reply,/care=doctors/);
+  reset();await handle({...message,text:'BOOK',selection:'md_book'});assert.equal(generated.length,0);assert.match(replies[0].reply,/NGN 5,000/);
   reset();await handle({...message,text:'HUMAN'});assert.match(replies[0].reply,/not available yet/);assert.equal(generated.length,0);
   env.WHATSAPP_SUPPORT_ENABLED='true';
   reset();await handle({...message,text:'HUMAN'});assert.match(replies[0].reply,/YES SUPPORT/);assert.equal(operations[1].changes.support_request,undefined);

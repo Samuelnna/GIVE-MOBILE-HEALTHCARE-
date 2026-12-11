@@ -4,7 +4,7 @@
 
 - **Talk to a doctor** replaces **Find a doctor**. Older typed Find a doctor commands still work.
 - Doctor assessments explain the real audio/video consultation benefit: discuss symptoms, ask questions and receive advice about treatment/next steps, including whether tests are needed.
-- The stated fee is NGN 1,000. BOOK opens the existing secure website flow; it never claims to make an immediate appointment or take payment in WhatsApp.
+- The stated fee is NGN 5,000. BOOK opens the existing secure website flow; it never claims to make an immediate appointment or take payment in WhatsApp.
 - There are no promises of referral codes, medication discounts, nearby partner clinics, a ten-minute duration, immediate examination or guaranteed availability. Urgency must come from the assessment, not sales pressure.
 
 ## Enable the optional check-in

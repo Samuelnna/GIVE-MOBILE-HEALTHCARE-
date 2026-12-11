@@ -22,7 +22,7 @@ export const WHATSAPP_WELCOME = "😊 *Welcome to MobileDoc!*\nI'm glad you're h
 export const WHATSAPP_RESET = "All fresh 😊 Your earlier chat has been cleared.\n\nHow can I help you today? Choose below to check symptoms or book a consultation. More options includes doctors, reminders and our support team.";
 export const WHATSAPP_SYMPTOMS = "I'm here to help 😊 What symptoms are you experiencing?\n\nYou can tell me in English, Nigerian Pidgin, Yoruba, Igbo, or Hausa.";
 export const WHATSAPP_QUESTION = "Of course 😊 Ask your health question, and we'll talk it through.";
-export const WHATSAPP_DOCTOR = '*Talk to a doctor with MobileDoc*\n\nAn audio/video consultation lets you discuss your concerns, ask questions and get advice on next steps. The consultation fee is NGN 1,000.\n\nWhat would you like help with, or which specialist are you looking for? I can suggest a suitable doctor from our network.\n\nYou can also browse and book here: https://mobiledoc247.com/?care=doctors\n\nI haven\u2019t booked or contacted anyone. If you are seriously unwell, seek immediate in-person care.';
+export const WHATSAPP_DOCTOR = '*Talk to a doctor with MobileDoc*\n\nAn audio/video consultation lets you discuss your concerns, ask questions and get advice on next steps. The consultation fee is NGN 5,000.\n\nWhat would you like help with, or which specialist are you looking for? I can suggest a suitable doctor from our network.\n\nYou can also browse and book here: https://mobiledoc247.com/?care=doctors\n\nI haven\u2019t booked or contacted anyone. If you are seriously unwell, seek immediate in-person care.';
 
 export function knownWhatsAppChoice(value: unknown): WhatsAppChoice | undefined {
   return typeof value === 'string' && Object.prototype.hasOwnProperty.call(WHATSAPP_CHOICES, value)
@@ -68,4 +68,4 @@ export function whatsappInteractiveReply(text: string) {
   };
 }
 
-export const BOOKING_INVITATION = "*Talk to a doctor*\nA MobileDoc audio/video consultation lets you discuss your symptoms, ask questions, and get advice on treatment and next steps, including whether tests are needed.\n\nThe consultation fee is NGN 1,000. Reply BOOK to choose a doctor and complete your booking on our secure website. Availability is shown on the site.";
+export const BOOKING_INVITATION = "*Talk to a doctor*\nA MobileDoc audio/video consultation lets you discuss your symptoms, ask questions, and get advice on treatment and next steps, including whether tests are needed.\n\nThe consultation fee is NGN 5,000. Reply BOOK to choose a doctor and complete your booking on our secure website. Availability is shown on the site.";

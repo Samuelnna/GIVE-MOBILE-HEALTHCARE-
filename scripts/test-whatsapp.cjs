@@ -94,7 +94,7 @@ const payload = { object: 'whatsapp_business_account', entry: [{ changes: [{ fie
   for (const level of ['Routine', 'Urgent', 'Emergency']) {
     context.fetch = async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify({ triageLevel: level, symptomSummary: 'Skin concern', recommendedAction: 'Seek suitable care', doctorSpecialty: 'Dermatology', referrals: [{ type: 'Doctor', reason: 'Assessment' }] }) }] } }] }) });
     const routed = await api.generateWhatsAppReply('Please help me find a doctor');
-    assert.equal(routed.includes('Directory link'), level !== 'Emergency');assert.equal(routed.includes('NGN 1,000'),level!=='Emergency');assert.equal(routed.includes('medication discount'),false);
+    assert.equal(routed.includes('Directory link'), level !== 'Emergency');assert.equal(routed.includes('NGN 5,000'),level!=='Emergency');assert.equal(routed.includes('medication discount'),false);
   }
   context.fetch = async () => ({ ok: false, status: 401 });
   await assert.rejects(() => api.sendWhatsAppReply(message.from, message.id, 'hello'), /WHATSAPP_HTTP_401/);

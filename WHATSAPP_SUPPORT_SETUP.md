@@ -1,6 +1,6 @@
 # WhatsApp booking and human support
 
-BOOK uses the existing website consultation flow. It does not collect payments in WhatsApp or create an appointment by itself. Patients follow the link, sign in, choose a doctor and consultation details, pay NGN 1,000 through the existing checkout, and finish booking. Existing server-side payment verification remains required. No new Meta template is needed for this customer-initiated reply.
+BOOK uses the existing website consultation flow. It does not collect payments in WhatsApp or create an appointment by itself. Patients follow the link, sign in, choose a doctor and consultation details, pay NGN 5,000 through the existing checkout, and finish booking. Existing server-side payment verification remains required. No new Meta template is needed for this customer-initiated reply.
 
 ## Enable the support inbox
 
